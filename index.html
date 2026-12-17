@@ -3,52 +3,362 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Хронотип и успеваемость</title>
-  <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f3f6fb;
-      color: #1f2937;
-    }
-    .card {
-      width: 100%;
-      max-width: 560px;
-      background: #fff;
-      border-radius: 18px;
-      padding: 32px;
-      box-shadow: 0 10px 40px rgba(15, 23, 42, .10);
-    }
-    .badge {
-      display: inline-block;
-      margin-bottom: 14px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    h1 { margin: 0 0 12px; font-size: 26px; line-height: 1.2; }
-    p { margin: 8px 0; line-height: 1.55; color: #4b5563; }
-    .soon { margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
-  </style>
+  <title>Хронотип и успеваемость — анонимная анкета</title>
+  <meta name="description" content="Анонимная онлайн-анкета о хронотипе, режиме сна и успеваемости учащихся 9–11 классов МБУ СОШ №27 г. Ставрополя.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232563eb'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M32 21v12l8 5' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="card">
-    <div class="badge">Проверка сайта</div>
-    <h1>Хронотип и успеваемость</h1>
-    <p>Страница на GitHub Pages работает.</p>
-    <div class="soon">
-      <p><strong>Анкета скоро появится здесь.</strong></p>
-      <p>Она будет анонимной и займёт около 8–10 минут.</p>
+  <div id="draft-banner" class="banner" hidden>
+    Черновик: приём ответов ещё не подключён. Анкета начнёт принимать ответы после настройки Google Apps Script.
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <span class="brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34"><circle cx="32" cy="32" r="30" fill="currentColor"/><circle cx="32" cy="32" r="19" fill="none" stroke="white" stroke-width="4"/><path d="M32 21v12l8 5" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <div class="brand__title">Хронотип и успеваемость</div>
+          <div class="brand__subtitle">МБУ СОШ №27 · Ставрополь</div>
+        </div>
+      </div>
     </div>
+  </header>
+
+  <main class="page">
+    <div id="progress-wrap" class="progress-wrap" hidden>
+      <div class="progress-top">
+        <span id="progress-label">Шаг 1 из 6</span>
+        <span class="progress-hint">Анкета анонимна</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress__fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <form id="survey-form" novalidate autocomplete="off">
+      <!-- ============ ШАГ 0: ИНФОРМАЦИЯ И СОГЛАСИЕ ============ -->
+      <section class="step card" data-step="0" id="step-intro">
+        <div class="eyebrow">Анонимное исследование</div>
+        <h1>Хронотип и успеваемость</h1>
+        <p class="lead">Анкета для учащихся 9–11 классов МБУ СОШ №27 г. Ставрополя.</p>
+        <p>Мы изучаем, как индивидуальные биологические часы (хронотип), режим сна и дневная сонливость связаны с успеваемостью. Это исследовательский проект, а не тест: он не проверяет ваши способности и не ставит оценок.</p>
+
+        <div class="facts" aria-label="Кратко об анкете">
+          <div class="fact"><strong>7–9 минут</strong><span>заполнение</span></div>
+          <div class="fact"><strong>Анонимно</strong><span>без ФИО и аккаунтов</span></div>
+          <div class="fact"><strong>Добровольно</strong><span>можно закрыть</span></div>
+        </div>
+
+        <div class="info-box">
+          <h2>Что важно знать</h2>
+          <ul>
+            <li>Мы не спрашиваем ФИО, класс с буквой, дату рождения, пол, телефон, почту и не требуем входа в аккаунт.</li>
+            <li>Ответы видит только автор проекта; в отчёте используются только обобщённые данные.</li>
+            <li>Анкета заполняется один раз. Пожалуйста, не отправляйте её повторно.</li>
+            <li>Можно закрыть страницу в любой момент — без последствий.</li>
+          </ul>
+        </div>
+
+        <div class="consent-box">
+          <label class="check-field">
+            <input type="checkbox" id="consent_grade" name="consent_grade" required>
+            <span>Я учусь в 9–11 классе МБУ СОШ №27 г. Ставрополя.</span>
+          </label>
+          <label class="check-field">
+            <input type="checkbox" id="consent_voluntary" name="consent_voluntary" required>
+            <span>Я добровольно соглашаюсь участвовать и понимаю, что могу закрыть страницу в любой момент.</span>
+          </label>
+          <label class="check-field">
+            <input type="checkbox" id="consent_parents" name="consent_parents" required>
+            <span>Я ознакомлен(а) с информацией о проекте; если мне меньше 18 лет, у меня есть согласие родителей (законных представителей).</span>
+          </label>
+          <p class="field-error" id="consent-error" role="alert"></p>
+        </div>
+
+        <div class="nav nav--right">
+          <button type="button" class="btn btn--primary" id="start-btn">Начать анкету →</button>
+        </div>
+      </section>
+
+      <!-- ============ ШАГ 1: УЧЕБНЫЕ ДНИ ============ -->
+      <section class="step card" data-step="1" id="step-school" hidden>
+        <div class="eyebrow">Часть 1 из 6 · MCTQ-R</div>
+        <h2>Режим сна в учебные дни</h2>
+        <p class="muted">Учебные дни — дни, когда у вас занятия в школе. Вспомните свой обычный режим за последние 4 недели.</p>
+
+        <div class="field">
+          <label for="bed_w"><span class="qnum">1</span> В какое время вы обычно ложитесь спать (в постель) в учебные дни?</label>
+          <div class="input-line">
+            <input type="time" id="bed_w" name="bed_w" required lang="ru">
+          </div>
+          <p class="hint">Если ложитесь после полуночи, укажите время после 00:00 — например, 01:15.</p>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="latency_w"><span class="qnum">2</span> Сколько минут обычно проходит от момента, когда вы легли в постель, до засыпания?</label>
+          <div class="input-line">
+            <input type="number" id="latency_w" name="latency_w" min="0" max="300" step="1" inputmode="numeric" required>
+            <span class="unit">мин</span>
+          </div>
+          <p class="hint">Если засыпаете почти сразу, укажите 0.</p>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="wake_w"><span class="qnum">3</span> В какое время вы обычно просыпаетесь в учебные дни?</label>
+          <div class="input-line">
+            <input type="time" id="wake_w" name="wake_w" required lang="ru">
+          </div>
+          <p class="calc-hint" id="hint-school" aria-live="polite"></p>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="fresh_w"><span class="qnum">4</span> Сколько минут после пробуждения вам обычно нужно, чтобы окончательно проснуться и почувствовать себя бодрым?</label>
+          <div class="input-line">
+            <input type="number" id="fresh_w" name="fresh_w" min="0" max="300" step="1" inputmode="numeric" required>
+            <span class="unit">мин</span>
+          </div>
+          <p class="hint">Укажите 0, если чувствуете себя бодрым сразу.</p>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend><span class="qnum">5</span> Пользуетесь ли вы будильником в учебные дни?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="alarm_w" value="1" required><span>Да</span></label>
+            <label><input type="radio" name="alarm_w" value="0"><span>Нет</span></label>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </fieldset>
+
+        <div class="nav">
+          <button type="button" class="btn btn--ghost back-btn">← Назад</button>
+          <button type="button" class="btn btn--primary next-btn">Далее →</button>
+        </div>
+      </section>
+
+      <!-- ============ ШАГ 2: СВОБОДНЫЕ ДНИ ============ -->
+      <section class="step card" data-step="2" id="step-free" hidden>
+        <div class="eyebrow">Часть 2 из 6 · MCTQ-R</div>
+        <h2>Режим сна в свободные дни</h2>
+        <p class="muted">Свободные дни — выходные, праздники и каникулы. Если режим в разные свободные дни сильно отличается, опишите наиболее типичный.</p>
+
+        <div class="field">
+          <label for="bed_f"><span class="qnum">6</span> В какое время вы обычно ложитесь спать (в постель) в свободные дни?</label>
+          <div class="input-line">
+            <input type="time" id="bed_f" name="bed_f" required lang="ru">
+          </div>
+          <p class="hint">Если ложитесь после полуночи, укажите время после 00:00 — например, 01:30.</p>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="latency_f"><span class="qnum">7</span> Сколько минут обычно проходит от момента, когда вы легли в постель, до засыпания в свободные дни?</label>
+          <div class="input-line">
+            <input type="number" id="latency_f" name="latency_f" min="0" max="300" step="1" inputmode="numeric" required>
+            <span class="unit">мин</span>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="wake_f"><span class="qnum">8</span> В какое время вы обычно просыпаетесь в свободные дни?</label>
+          <div class="input-line">
+            <input type="time" id="wake_f" name="wake_f" required lang="ru">
+          </div>
+          <p class="calc-hint" id="hint-free" aria-live="polite"></p>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="fresh_f"><span class="qnum">9</span> Сколько минут после пробуждения вам обычно нужно, чтобы окончательно проснуться и почувствовать себя бодрым в свободные дни?</label>
+          <div class="input-line">
+            <input type="number" id="fresh_f" name="fresh_f" min="0" max="300" step="1" inputmode="numeric" required>
+            <span class="unit">мин</span>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend><span class="qnum">10</span> Пользуетесь ли вы будильником в свободные дни?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="alarm_f" value="1" required><span>Да</span></label>
+            <label><input type="radio" name="alarm_f" value="0"><span>Нет</span></label>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </fieldset>
+
+        <div class="nav">
+          <button type="button" class="btn btn--ghost back-btn">← Назад</button>
+          <button type="button" class="btn btn--primary next-btn">Далее →</button>
+        </div>
+      </section>
+
+      <!-- ============ ШАГ 3: ОБЩИЕ ВОПРОСЫ ============ -->
+      <section class="step card" data-step="3" id="step-general" hidden>
+        <div class="eyebrow">Часть 3 из 6 · MCTQ-R</div>
+        <h2>Общие вопросы о сне</h2>
+
+        <fieldset class="field">
+          <legend><span class="qnum">11</span> В какие дни недели вы обычно <em>не</em> пользуетесь будильником?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="no_alarm_days" value="Пн"><span>Пн</span></label>
+            <label class="chip"><input type="checkbox" name="no_alarm_days" value="Вт"><span>Вт</span></label>
+            <label class="chip"><input type="checkbox" name="no_alarm_days" value="Ср"><span>Ср</span></label>
+            <label class="chip"><input type="checkbox" name="no_alarm_days" value="Чт"><span>Чт</span></label>
+            <label class="chip"><input type="checkbox" name="no_alarm_days" value="Пт"><span>Пт</span></label>
+            <label class="chip"><input type="checkbox" name="no_alarm_days" value="Сб"><span>Сб</span></label>
+            <label class="chip"><input type="checkbox" name="no_alarm_days" value="Вс"><span>Вс</span></label>
+          </div>
+          <p class="hint">Можно отметить несколько дней. Если пользуетесь будильником каждый день, ничего не отмечайте.</p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend><span class="qnum">12</span> Сколько дней в неделю у вас обычно учебные?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="school_days" value="5" required><span>5 дней</span></label>
+            <label><input type="radio" name="school_days" value="6"><span>6 дней</span></label>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend><span class="qnum">13</span> Спите ли вы обычно днём (примерно час и более)?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="naps" value="1" required><span>Да</span></label>
+            <label><input type="radio" name="naps" value="0"><span>Нет</span></label>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </fieldset>
+
+        <div id="nap-fields" class="sub-block" hidden>
+          <div class="field">
+            <label for="nap_days"><span class="qnum">14</span> Сколько дней в неделю вы обычно спите днём?</label>
+            <div class="input-line">
+              <input type="number" id="nap_days" name="nap_days" min="1" max="7" step="1" inputmode="numeric">
+              <span class="unit">дней</span>
+            </div>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="nap_duration"><span class="qnum">15</span> Какова обычная продолжительность дневного сна?</label>
+            <div class="input-line">
+              <input type="number" id="nap_duration" name="nap_duration" min="0" max="300" step="1" inputmode="numeric">
+              <span class="unit">мин</span>
+            </div>
+            <p class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn btn--ghost back-btn">← Назад</button>
+          <button type="button" class="btn btn--primary next-btn">Далее →</button>
+        </div>
+      </section>
+
+      <!-- ============ ШАГ 4: PDSS-R ============ -->
+      <section class="step card" data-step="4" id="step-pdss" hidden>
+        <div class="eyebrow">Часть 4 из 6 · PDSS-R</div>
+        <h2>Дневная сонливость</h2>
+        <p class="muted">Оцените, как часто это происходило с вами за последний месяц. Выберите один ответ в каждом вопросе.</p>
+
+        <div id="pdss-list"></div>
+
+        <div class="nav">
+          <button type="button" class="btn btn--ghost back-btn">← Назад</button>
+          <button type="button" class="btn btn--primary next-btn">Далее →</button>
+        </div>
+      </section>
+
+      <!-- ============ ШАГ 5: УСПЕВАЕМОСТЬ ============ -->
+      <section class="step card" data-step="5" id="step-grades" hidden>
+        <div class="eyebrow">Часть 5 из 6 · Успеваемость</div>
+        <h2>Успеваемость за последнюю четверть</h2>
+        <p class="muted">Откройте электронный дневник за последнюю завершённую четверть (полугодие). Укажите свой средний балл по каждому предмету, округлив до десятых. Если по предмету не было оценок или вы не хотите отвечать, отметьте «Затрудняюсь ответить».</p>
+
+        <div class="grades-list" id="grades-list">
+          <div class="grade-row" data-subject="math">
+            <label for="grade_math">Математика</label>
+            <input type="text" id="grade_math" name="grade_math" inputmode="decimal" placeholder="4,5" maxlength="4">
+            <label class="unknown-toggle"><input type="checkbox" name="grade_math_unknown" data-target="grade_math"><span>Затрудняюсь</span></label>
+          </div>
+          <div class="grade-row" data-subject="russian">
+            <label for="grade_russian">Русский язык</label>
+            <input type="text" id="grade_russian" name="grade_russian" inputmode="decimal" placeholder="4,5" maxlength="4">
+            <label class="unknown-toggle"><input type="checkbox" name="grade_russian_unknown" data-target="grade_russian"><span>Затрудняюсь</span></label>
+          </div>
+          <div class="grade-row" data-subject="social">
+            <label for="grade_social">Обществознание</label>
+            <input type="text" id="grade_social" name="grade_social" inputmode="decimal" placeholder="4,5" maxlength="4">
+            <label class="unknown-toggle"><input type="checkbox" name="grade_social_unknown" data-target="grade_social"><span>Затрудняюсь</span></label>
+          </div>
+          <div class="grade-row" data-subject="biology">
+            <label for="grade_biology">Биология</label>
+            <input type="text" id="grade_biology" name="grade_biology" inputmode="decimal" placeholder="4,5" maxlength="4">
+            <label class="unknown-toggle"><input type="checkbox" name="grade_biology_unknown" data-target="grade_biology"><span>Затрудняюсь</span></label>
+          </div>
+        </div>
+        <p class="hint">Например: 4,5. Допустимый средний балл — от 2,0 до 5,0.</p>
+        <p class="grade-average" id="grade-average" aria-live="polite"></p>
+        <p class="field-error" id="grades-error" role="alert"></p>
+
+        <div class="nav">
+          <button type="button" class="btn btn--ghost back-btn">← Назад</button>
+          <button type="button" class="btn btn--primary next-btn">Далее →</button>
+        </div>
+      </section>
+
+      <!-- ============ ШАГ 6: ПРОВЕРКА ============ -->
+      <section class="step card" data-step="6" id="step-review" hidden>
+        <div class="eyebrow">Часть 6 из 6 · Проверка</div>
+        <h2>Проверьте ответы</h2>
+        <p class="muted">Если нужно что-то исправить, нажмите «Назад». После отправки изменить ответы будет нельзя.</p>
+
+        <div id="review-summary" class="review-summary"></div>
+
+        <div class="consent-note">
+          Нажимая «Отправить», вы подтверждаете, что ознакомлены с информацией о проекте и добровольно соглашаетесь на участие. Ответы анонимны.
+        </div>
+
+        <div id="endpoint-note" class="notice notice--warn" hidden>
+          Приём ответов ещё не подключён. Добавьте URL Google Apps Script в файл <code>config.js</code>.
+        </div>
+
+        <p class="field-error" id="submit-error" role="alert"></p>
+
+        <div class="nav">
+          <button type="button" class="btn btn--ghost back-btn">← Назад</button>
+          <button type="button" class="btn btn--primary" id="submit-btn">Отправить анонимно</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- ============ ЭКРАН БЛАГОДАРНОСТИ ============ -->
+    <section class="card success" id="success-screen" hidden>
+      <div class="success__icon" aria-hidden="true">✓</div>
+      <h2>Спасибо!</h2>
+      <p>Ваши ответы отправлены. Страницу можно закрыть.</p>
+      <p id="demo-note" class="notice notice--info" hidden>Демо-режим: ответ сохранён только в этом браузере (localStorage), на сервер ничего не ушло.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>МБУ СОШ №27, Ставрополь · 2026–2027 учебный год</p>
+      <p>Данные используются только в обобщённом виде. Пожалуйста, заполните анкету один раз.</p>
+    </footer>
   </main>
+
+  <!-- honeypot для ботов -->
+  <div class="hp" aria-hidden="true">
+    <label>Не заполняйте это поле <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
